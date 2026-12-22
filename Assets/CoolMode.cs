@@ -4,6 +4,8 @@ public class CoolMode : MonoBehaviour
 {
     public float doubleTapTime = 0.3f;
     public Material coolMaterial;
+    public Sprite coolSprite;
+    private Sprite normalSprite;
     public GameObject accessories;
     public AudioSource music;
 
@@ -37,21 +39,24 @@ void LateUpdate()
         if (active) accessories.transform.localRotation = Quaternion.identity;
     }
 
-    private void SetCool(bool on)
+private void SetCool(bool on)
     {
         active = on;
         if (on)
         {
             normalMaterial = ball.sharedMaterial;
             normalColor = ball.color;
+            normalSprite = ball.sprite;
             ball.sharedMaterial = coolMaterial;
             ball.color = Color.white;
+            if (coolSprite != null) ball.sprite = coolSprite;
             music.Play();
         }
         else
         {
             ball.sharedMaterial = normalMaterial;
             ball.color = normalColor;
+            ball.sprite = normalSprite;
             music.Stop();
         }
         accessories.SetActive(on);
