@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class Crystal : MonoBehaviour
 {
+    public int points = 1;
     public AudioClip pickupSound;
     public Sprite[] frames;
     public float framesPerSecond = 8f;
@@ -28,6 +29,8 @@ void OnTriggerEnter2D(Collider2D other)
     {
         if (collected || !other.CompareTag("Player")) return;
         collected = true;
+        BallController ball = other.GetComponentInParent<BallController>();
+        if (ball != null) ball.AddPoints(points);
         PlaySound();
         Destroy(gameObject);
     }

@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 
 public class BallController : MonoBehaviour
 {
@@ -13,6 +13,19 @@ public class BallController : MonoBehaviour
 
     private Rigidbody2D rb;
     private float moveInput;
+
+    [Header("Score")]
+    [SerializeField] private int points = 0;
+
+    public void AddPoints(int amount)
+    {
+        points += amount;
+    }
+
+    public int GetPoints()
+    {
+        return points;
+    }
 
     void Start()
     {
