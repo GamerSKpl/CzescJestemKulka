@@ -43,7 +43,7 @@ public class ScoreManager : MonoBehaviour
         return clip;
     }
 
-    void OnGUI()
+void OnGUI()
     {
         if (style == null)
         {
@@ -51,7 +51,11 @@ public class ScoreManager : MonoBehaviour
             style.fontStyle = FontStyle.Bold;
             style.normal.textColor = Color.white;
         }
-        style.fontSize = Mathf.Max(18, Screen.height / 20);
-        GUI.Label(new Rect(20, 10, 500, style.fontSize * 2), "Punkty: " + Score, style);
+        int size = Mathf.Max(18, Screen.height / 20);
+        float line = size * 1.4f;
+        style.fontSize = size;
+        GUI.Label(new Rect(20, 10, 600, line), "Punkty: " + Score, style);
+        style.fontSize = Mathf.RoundToInt(size * 0.6f);
+        GUI.Label(new Rect(20, 10 + line, 600, line), "Zbierz 9 punktów", style);
     }
 }
