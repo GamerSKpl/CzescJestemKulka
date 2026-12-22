@@ -83,7 +83,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 10
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: fcbdb04f88fc7fa44a2f8de39fd2446a, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 43b236d6acd2591499ad8debf62b17db, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -141,4 +141,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8185b0b6893c19940977b813dde8edba, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Crystal
-  points: 1
+  pickupSound: {fileID: 0}
+  frames:
+  - {fileID: 21300000, guid: 43b236d6acd2591499ad8debf62b17db, type: 3}
+  - {fileID: 21300000, guid: 52191228590b43f48b2faba709a6e5c9, type: 3}
+  - {fileID: 21300000, guid: aaa6ec15dae30bb49ade30d489ff398e, type: 3}
+  - {fileID: 21300000, guid: eef518cccc6193a4da3e4529e4bca37a, type: 3}
+  framesPerSecond: 8
