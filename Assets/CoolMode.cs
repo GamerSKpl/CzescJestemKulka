@@ -31,10 +31,10 @@ public class CoolMode : MonoBehaviour
         else lastTap = Time.unscaledTime;
     }
 
-    void LateUpdate()
+void LateUpdate()
     {
-        // Okulary i wąsik zostają prosto, gdy kulka się toczy
-        if (active) accessories.transform.rotation = Quaternion.identity;
+        // Okulary i wąsik obracają się razem z kulką
+        if (active) accessories.transform.localRotation = Quaternion.identity;
     }
 
     private void SetCool(bool on)

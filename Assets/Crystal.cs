@@ -3,6 +3,8 @@ using UnityEngine;
 public class Crystal : MonoBehaviour
 {
     public AudioClip pickupSound;
+    public Sprite[] frames;
+    public float framesPerSecond = 8f;
 
     private Vector3 startPosition;
     private bool collected;
@@ -12,10 +14,14 @@ public class Crystal : MonoBehaviour
         startPosition = transform.position;
     }
 
-    void Update()
+void Update()
     {
         // Delikatne unoszenie się
         transform.position = startPosition + Vector3.up * Mathf.Sin(Time.time * 3f + startPosition.x) * 0.1f;
+
+        // Animacja połysku
+        if (frames != null && frames.Length > 0)
+            GetComponent<SpriteRenderer>().sprite = frames[(int)(Time.time * framesPerSecond) % frames.Length];
     }
 
 void OnTriggerEnter2D(Collider2D other)
